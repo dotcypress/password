@@ -4,9 +4,9 @@
   "private": true,
   "description": "One password, right way.",
   "scripts": {
-    "dev": "next",
+    "dev": "node server.js",
     "build": "next build",
-    "start": "NODE_ENV=production next start -p 7000"
+    "start": "NODE_ENV=production PORT=7001 node server.js"
   },
   "author": "Vitaly Domnikov <dotcypress@gmail.com>",
   "license": "MIT",

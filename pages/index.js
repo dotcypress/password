@@ -29,6 +29,18 @@ export default class extends React.Component {
       this.tldInput.value = document.location.hash.slice(1).replace(/^www./, '')
     }
     this.generate()
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js')
+        .then(() => navigator.serviceWorker.ready)
+        .then(reg => {
+          // cache assets that loaded before the worker took control
+          const urls = performance.getEntriesByType('resource')
+            .map(r => r.name)
+            .filter(u => u.startsWith(location.origin))
+          reg.active.postMessage({ type: 'cache', urls })
+        })
+        .catch(() => {})
+    }
   }
 
   togglePasswordVisibility () {
@@ -78,6 +90,8 @@ export default class extends React.Component {
           <link rel='manifest' href='/static/manifest.json' />
           <link rel='mask-icon' href='/static/safari-pinned-tab.svg' color='#ff38a0' />
           <meta name='theme-color' content='#ffffff' />
+          <meta name='apple-mobile-web-app-capable' content='yes' />
+          <meta name='apple-mobile-web-app-title' content='psswrd' />
         </Head>
         <div className='app'>
           <a className='bookmarklet' href={bookmarklet} onClick={(e) => e.preventDefault()}>~ psswrd<sup>3.0</sup></a>
